@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>하늘상담소 신청 관리 · 강동교회 내무부</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pretendard/1.3.9/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#22303e; --deep:#31577a; --deep-dark:#254666; --paper:#f6f4ef; --card:#ffffff;
+  --line:#e3ddd2; --accent:#b98a3c; --muted:#7d8896; --danger:#b4483c; --ok:#3e7d55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+.wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(160deg,#31577a 0%,#223f5a 100%);color:#fff;padding:26px 0;border-bottom:3px solid var(--accent)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header .eyebrow{font-size:11px;letter-spacing:.3em;color:#c9b98a;font-weight:600;margin-bottom:6px}
+header h1{font-size:21px;font-weight:700}
+header .actions{display:flex;gap:8px}
+.btn{border:none;border-radius:8px;padding:10px 16px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
+.btn-gold{background:var(--accent);color:#fff}
+.btn-gold:hover{background:#a3772f}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.24)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:26px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.stat .label{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.stat .num{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.stat.risk .num{color:var(--danger)}
+.stat.wait .num{color:var(--deep)}
+.stat.go .num{color:#7a5c17}
+.stat.done .num{color:var(--ok)}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.filters select,.filters input{border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13.5px;font-family:inherit;background:#fff;color:var(--ink)}
+.filters input{flex:1;min-width:160px}
+.filters select:focus,.filters input:focus{outline:none;border-color:var(--deep)}
+.count-note{font-size:13px;color:var(--muted);margin-left:auto}
+.board{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:40px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{background:#eef1ee;color:#54606e;font-size:12px;font-weight:700;padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:12px;border-bottom:1px solid #efece5;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.risk-row{background:#fdf7f3}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:rgba(49,87,122,.04)}
+tbody tr.risk-row:hover td{background:#faf0ea}
+.rank{display:inline-block;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:800;font-size:13px;text-align:center;line-height:30px}
+tr.risk-row .rank{background:var(--danger)}
+.name{font-weight:700;font-size:14.5px}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.badge{display:inline-block;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap;margin:0 3px 3px 0}
+.b-topic{background:#eef3f8;color:var(--deep)}
+.b-topic.heart{background:#f2d7d3;color:#8f352b}
+.b-g{background:#eef1ee;color:#54606e}
+.b-g.f{background:#f6eef5;color:#7a4a72}
+.b-risk{background:#f2d7d3;color:#8f352b}
+.b-secret{background:#3c4854;color:#fff}
+.reason{max-width:240px;font-size:13px;color:#46525f}
+td select.status{border:1.5px solid var(--line);border-radius:7px;padding:6px 8px;font-size:12.5px;font-family:inherit;font-weight:600;background:#fff;width:132px}
+td select.status.s2{border-color:#b8cde0;color:var(--deep)}
+td select.status.s3{border-color:#cfa94f;color:#7a5c17}
+td select.status.s4{border-color:#9cc4aa;color:var(--ok)}
+td select.status.s5{border-color:#c9ced4;color:#8a94a0}
+tbody tr.done-row td{background:#f3f7f4}
+tbody tr.done-row .name{color:#4d6a57}
+tbody tr.hold-row td{background:#f4f4f5;color:#9aa1a9}
+.rank.mark{width:auto;padding:0 10px;border-radius:15px;font-size:12px}
+.rank.mark.ok{background:var(--ok)}
+.rank.mark.hold{background:#a7aeb6}
+tr.sep td{background:#eef1ee!important;color:#54606e;font-size:12px;font-weight:700;padding:8px 12px;cursor:default}
+td input.counselor{width:132px;border:1.5px solid var(--line);border-radius:7px;padding:6px 8px;font-size:12.5px;font-family:inherit;background:#fff;font-weight:600}
+td input.counselor:focus{outline:none;border-color:var(--deep)}
+td input.memo{width:132px;border:1.5px solid transparent;border-radius:7px;padding:6px 8px;font-size:12.5px;font-family:inherit;background:#f6f4ef}
+td input.memo:focus{outline:none;border-color:var(--deep);background:#fff}
+.del{background:none;border:none;color:#c2b8a8;cursor:pointer;font-size:16px;padding:4px}
+.del:hover{color:var(--danger)}
+.empty{text-align:center;padding:60px 20px;color:var(--muted);font-size:14px}
+@media print{
+  header .actions,.filters,thead th:last-child,tbody td:last-child,td select.status,td input.memo,td input.counselor{display:none!important}
+  td .status-print,td .memo-print{display:block!important;font-size:12px}
+  body{background:#fff}
+  .board{border:none;box-shadow:none}
+  header{background:#fff!important;color:#000;border-bottom:2px solid #000;-webkit-print-color-adjust:exact}
+  header .eyebrow{color:#555}
+}
+.status-print,.memo-print{display:none}
+.overlay{display:none;position:fixed;inset:0;background:rgba(30,40,52,.45);z-index:50;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:600px;width:100%;box-shadow:0 12px 48px rgba(20,30,45,.25);overflow:hidden}
+.modal-head{background:linear-gradient(160deg,#31577a 0%,#223f5a 100%);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.modal-head h2{font-size:18px;font-weight:700}
+.modal-head .close{background:none;border:none;color:#c7d4e0;font-size:22px;cursor:pointer;line-height:1}
+.modal-head .close:hover{color:#fff}
+.modal-body{padding:22px 24px}
+.dl{display:grid;grid-template-columns:104px 1fr;gap:9px 14px;font-size:14px;margin-bottom:18px}
+.dl dt{color:var(--muted);font-weight:600;font-size:13px}
+.dl dd{color:var(--ink)}
+.dl dd.warn-txt{color:#8f352b;font-weight:600}
+.modal .reason-full{background:#f6f4ef;border-radius:9px;padding:13px 15px;font-size:14px;color:#3c4854;margin-bottom:18px;line-height:1.65;white-space:pre-wrap}
+.modal .sec-label{font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.modal-manage{border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-manage label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.modal-manage select,.modal-manage input{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;font-size:14px;font-family:inherit;background:#fff}
+.modal-manage .full{grid-column:1/-1}
+.modal-foot{padding:16px 24px 22px;display:flex;gap:8px;justify-content:flex-end}
+.btn-deep{background:var(--deep);color:#fff}
+.btn-deep:hover{background:var(--deep-dark)}
+.btn-line{background:#fff;color:var(--muted);border:1.5px solid var(--line)}
+.btn-line:hover{color:var(--ink)}
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .board{overflow-x:auto}
+  table{min-width:1100px}
+}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;background:#f4f1ea;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;border-radius:14px;padding:32px 28px;max-width:360px;width:100%;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.08)">
+    <div style="font-size:11px;letter-spacing:.3em;color:#8a7a4a;font-weight:600;margin-bottom:8px">GANGDONG CHURCH · 내무부</div>
+    <h2 style="font-size:20px;margin-bottom:10px;color:#223f5a">하늘상담소 신청 관리</h2>
+    <p id="gateMsg" style="font-size:14px;color:#555;line-height:1.6;margin-bottom:20px">개인정보가 있는 화면이라<br>허락된 구글 계정으로만 열립니다.</p>
+    <button id="gateBtn" onclick="gateLogin()" style="background:#223f5a;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:600;cursor:pointer;width:100%">구글 계정으로 로그인</button>
+    <button id="gateOut" onclick="firebase.auth().signOut()" style="display:none;margin-top:10px;background:none;border:0;color:#888;font-size:13px;cursor:pointer;text-decoration:underline">다른 계정으로 로그인</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">GANGDONG CHURCH · 내무부</div>
+      <h1>하늘상담소 신청 관리 <span style="font-weight:400;font-size:14px;color:#c9d6e2">고3 &rarr; 청년회 진급자</span></h1>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="window.print()">인쇄</button>
+      <button class="btn btn-gold" onclick="downloadCSV()">엑셀(CSV) 내려받기</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat"><div class="label">전체 신청</div><div class="num" id="stTotal">0</div></div>
+    <div class="stat risk"><div class="label">집중 필요</div><div class="num" id="stRisk">0</div></div>
+    <div class="stat wait"><div class="label">배정 대기</div><div class="num" id="stWait">0</div></div>
+    <div class="stat go"><div class="label">상담 진행중</div><div class="num" id="stGo">0</div></div>
+    <div class="stat done"><div class="label">상담 완료</div><div class="num" id="stDone">0</div></div>
+  </div>
+
+  <div class="filters">
+    <select id="fTopic">
+      <option value="">주제 전체</option>
+      <option>신앙 · 말씀</option>
+      <option>진로 · 학업</option>
+      <option>가정 · 부모님</option>
+      <option>교우 · 대인관계</option>
+      <option>이성 문제</option>
+      <option>마음 · 정서</option>
+      <option>청년회 적응</option>
+      <option>사명 · 활동</option>
+      <option>기타</option>
+    </select>
+    <select id="fGender">
+      <option value="">성별 전체</option>
+      <option>남</option>
+      <option>여</option>
+    </select>
+    <select id="fRisk">
+      <option value="">출석 전체</option>
+      <option value="위험">집중 필요만</option>
+      <option value="정상">정상 출석만</option>
+    </select>
+    <select id="fStatus">
+      <option value="">상태 전체</option>
+      <option>신청접수</option>
+      <option>상담사 배정</option>
+      <option>상담 진행중</option>
+      <option>상담 완료</option>
+      <option>보류</option>
+    </select>
+    <input type="text" id="fSearch" placeholder="이름 · 상담사 검색">
+    <span class="count-note" id="countNote">0건</span>
+  </div>
+
+  <div class="board">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:52px">순위</th>
+          <th style="width:112px">성명</th>
+          <th style="width:130px">소속 · 진로</th>
+          <th style="width:120px">등록 · 출석</th>
+          <th style="width:180px">상담 주제</th>
+          <th>요즘 힘든 점</th>
+          <th style="width:150px">희망 조건</th>
+          <th style="width:88px">신청일</th>
+          <th style="width:160px">상담사 · 상태</th>
+          <th style="width:40px"></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="emptyMsg">아직 접수된 신청이 없습니다.</div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="mName">신청 상세</h2>
+      <button class="close" onclick="closeDetail()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <dl class="dl">
+        <dt>연락처</dt><dd id="mPhone">-</dd>
+        <dt>성별</dt><dd id="mGender">-</dd>
+        <dt>학생회 소속</dt><dd id="mUnit">-</dd>
+        <dt>등록 구분</dt><dd id="mStage">-</dd>
+        <dt>내년 진로</dt><dd id="mCareer">-</dd>
+        <dt>예배 출석</dt><dd id="mWorship">-</dd>
+        <dt>상담 주제</dt><dd id="mTopics">-</dd>
+        <dt>희망 조건</dt><dd id="mPref">-</dd>
+        <dt>가능 시간</dt><dd id="mTimes">-</dd>
+        <dt>소통 사명자</dt><dd id="mHelper">-</dd>
+        <dt>비공개 요청</dt><dd id="mSecret">-</dd>
+        <dt>신청일</dt><dd id="mDate">-</dd>
+      </dl>
+      <div class="sec-label">요즘 가장 힘든 점</div>
+      <div class="reason-full" id="mHardship">-</div>
+      <div class="sec-label">상담에서 듣고 싶은 것</div>
+      <div class="reason-full" id="mWant">-</div>
+      <div class="sec-label">그 밖에 전하고 싶은 말</div>
+      <div class="reason-full" id="mExtra">-</div>
+      <div class="modal-manage">
+        <div>
+          <label>상태</label>
+          <select id="mStatus">
+            <option>신청접수</option>
+            <option>상담사 배정</option>
+            <option>상담 진행중</option>
+            <option>상담 완료</option>
+            <option>보류</option>
+          </select>
+        </div>
+        <div>
+          <label>담당 상담사</label>
+          <input type="text" id="mCounselor" placeholder="상담사 이름">
+        </div>
+        <div class="full">
+          <label>첫 상담 일시</label>
+          <input type="text" id="mScheduled" placeholder="예: 1월 6일(화) 19:30 교회">
+        </div>
+        <div class="full">
+          <label>내무부 메모</label>
+          <input type="text" id="mMemo" placeholder="매칭 사유 · 전달사항">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-line" onclick="closeDetail()">닫기</button>
+      <button class="btn btn-deep" onclick="saveDetail()">저장</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDMMLv3t0evr-q9dD0-4bnzbeg2jlivTNQ",
+  authDomain: "gangdong-simbang.firebaseapp.com",
+  databaseURL: "https://gangdong-simbang-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "gangdong-simbang",
+};
+
+const STATUSES = ['신청접수','상담사 배정','상담 진행중','상담 완료','보류'];
+const STATUS_CLASS = { '신청접수':'', '상담사 배정':'s2', '상담 진행중':'s3', '상담 완료':'s4', '보류':'s5' };
+const WORSHIP_RISK = {
+  '최근 거의 드리지 못하고 있음': 3,
+  '대체 · 줌예배가 많음': 2,
+  '대부분 드리지만 가끔 빠짐': 1,
+  '대면으로 빠짐없이 드리고 있음': 0
+};
+
+let db = null;
+let requests = {};
+const $ = id => document.getElementById(id);
+
+/* 완료·보류는 순위에서 빼고 맨 아래로 (진행 중 → 완료 → 보류) */
+function stage(d){ return d.status==='상담 완료' ? 1 : d.status==='보류' ? 2 : 0; }
+
+function topicList(d){
+  return String(d.topics||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
+}
+function worshipRisk(d){ return WORSHIP_RISK[d.worship] != null ? WORSHIP_RISK[d.worship] : 0; }
+/* 급한 순서: 예배가 흔들릴수록 · 마음이 힘들수록 · 비공개 요청일수록 먼저 본다 */
+function urgency(d){
+  let s = worshipRisk(d) * 2;
+  if (topicList(d).indexOf('마음 · 정서') >= 0) s += 3;
+  if (topicList(d).indexOf('가정 · 부모님') >= 0) s += 1;
+  if (d.confidential) s += 1;
+  return s;
+}
+function isRisk(d){ return urgency(d) >= 4; }
+
+function sortEntries(entries){
+  return entries.sort(function(a,b){
+    const g = stage(a[1]) - stage(b[1]);
+    if (g !== 0) return g;
+    if (stage(a[1]) > 0) return (b[1].createdAt||0) - (a[1].createdAt||0);
+    const u = urgency(b[1]) - urgency(a[1]);
+    if (u !== 0) return u;
+    return (a[1].createdAt||0) - (b[1].createdAt||0);
+  });
+}
+
+function fmtDate(ts){
+  if(!ts) return '-';
+  const d = new Date(ts);
+  return d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0');
+}
+
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function topicBadges(d){
+  return topicList(d).map(function(t){
+    const hot = (t === '마음 · 정서' || t === '가정 · 부모님');
+    return '<span class="badge b-topic ' + (hot?'heart':'') + '">' + esc(t) + '</span>';
+  }).join('');
+}
+
+function render(){
+  const fTopic=$('fTopic').value, fGender=$('fGender').value,
+        fRisk=$('fRisk').value, fStatus=$('fStatus').value,
+        q=$('fSearch').value.trim();
+
+  const all = sortEntries(Object.entries(requests));
+
+  $('stTotal').textContent = all.length;
+  $('stRisk').textContent  = all.filter(function(p){return isRisk(p[1]) && stage(p[1])===0;}).length;
+  $('stWait').textContent  = all.filter(function(p){return p[1].status==='신청접수';}).length;
+  $('stGo').textContent    = all.filter(function(p){return p[1].status==='상담사 배정'||p[1].status==='상담 진행중';}).length;
+  $('stDone').textContent  = all.filter(function(p){return p[1].status==='상담 완료';}).length;
+
+  const rows = [];
+  let n = 0;
+  all.forEach(function(pair){
+    if (stage(pair[1]) === 0) n++;
+    const rk = stage(pair[1]) === 0 ? n : 0;
+    const key=pair[0], d=pair[1];
+    if (fTopic && topicList(d).indexOf(fTopic) < 0) return;
+    if (fGender && d.gender !== fGender) return;
+    if (fRisk === '위험' && !isRisk(d)) return;
+    if (fRisk === '정상' && worshipRisk(d) !== 0) return;
+    if (fStatus && d.status !== fStatus) return;
+    if (q && !((d.name||'').includes(q) || (d.counselor||'').includes(q))) return;
+    rows.push([key, d, rk]);
+  });
+
+  $('countNote').textContent = rows.length + '건 표시 / 전체 ' + all.length + '건';
+  $('emptyMsg').style.display = rows.length ? 'none' : 'block';
+
+  let lastStage = 0;
+  $('tbody').innerHTML = rows.map(function(row){
+    const key=row[0], d=row[1], rank=row[2];
+    const st = stage(d);
+    let sep = '';
+    if (st !== lastStage) { lastStage = st; sep = '<tr class="sep"><td colspan="10">' + (st===1?'상담 완료':'보류') + '</td></tr>'; }
+    const cls = st===1 ? 'done-row' : st===2 ? 'hold-row' : (isRisk(d)?'risk-row':'');
+    let h = sep;
+    h += '<tr class="' + cls + '" onclick="rowClick(event,\'' + key + '\')">';
+    h += '<td>' + (st===1 ? '<span class="rank mark ok">완료</span>' : st===2 ? '<span class="rank mark hold">보류</span>' : '<span class="rank">' + rank + '</span>') + '</td>';
+    h += '<td><div class="name">' + esc(d.name) + '</div>';
+    h += '<div class="sub"><span class="badge b-g ' + (d.gender==='여'?'f':'') + '">' + esc(d.gender) + '</span></div>';
+    h += '<div class="sub">' + esc(d.phone) + '</div>';
+    if (d.confidential) h += '<div class="sub"><span class="badge b-secret">비공개 요청</span></div>';
+    h += '</td>';
+    h += '<td>' + esc(d.unit) + '<div class="sub">' + esc(d.career) + '</div></td>';
+    h += '<td>' + esc(d.stage) + '<div class="sub' + (worshipRisk(d)>=2?'" style="color:#8f352b;font-weight:700':'') + '">' + esc(d.worship) + '</div></td>';
+    h += '<td style="max-width:190px">' + topicBadges(d) + '</td>';
+    h += '<td class="reason">' + esc(d.hardship);
+    if (d.want) h += '<div class="sub" style="margin-top:5px">바라는 것: ' + esc(d.want) + '</div>';
+    h += '</td>';
+    h += '<td class="sub" style="font-size:12px">' + esc(d.prefGender) + '<br>' + esc(d.prefMethod) + '<br>' + esc(d.times) + '</td>';
+    h += '<td style="white-space:nowrap">' + fmtDate(d.createdAt) + '</td>';
+    h += '<td>';
+    h += '<input class="counselor" value="' + esc(d.counselor) + '" placeholder="상담사 배정" onchange="updateField(\'' + key + '\',\'counselor\',this.value)">';
+    h += '<div style="margin-top:6px"><select class="status ' + (STATUS_CLASS[d.status]||'') + '" onchange="updateField(\'' + key + '\',\'status\',this.value)">';
+    h += STATUSES.map(function(s){return '<option ' + (s===d.status?'selected':'') + '>' + s + '</option>';}).join('');
+    h += '</select></div>';
+    h += '<div class="status-print">상태: ' + esc(d.status) + ' / 상담사: ' + esc(d.counselor) + '</div>';
+    if (d.scheduledDate) h += '<div class="sub" style="margin-top:5px;font-weight:700;color:var(--deep)">' + esc(d.scheduledDate) + '</div>';
+    h += '<div style="margin-top:6px"><input class="memo" value="' + esc(d.memo) + '" placeholder="내무부 메모" onchange="updateField(\'' + key + '\',\'memo\',this.value)"></div>';
+    if (d.memo) h += '<div class="memo-print">메모: ' + esc(d.memo) + '</div>';
+    h += '</td>';
+    h += '<td><button class="del" title="삭제" onclick="removeReq(\'' + key + '\',\'' + esc(d.name) + '\')">x</button></td>';
+    h += '</tr>';
+    return h;
+  }).join('');
+}
+
+function updateField(key, field, val){
+  if (!requests[key]) return;
+  requests[key][field] = val;
+  if (db) db.ref('counselRequests/'+key+'/'+field).set(val);
+  if (field !== 'memo') render();
+}
+function removeReq(key,name){
+  if (!confirm(name + ' 님의 신청을 삭제할까요?')) return;
+  delete requests[key];
+  if (db) db.ref('counselRequests/'+key).remove();
+  render();
+}
+
+let currentKey = null;
+
+function rowClick(e, key){
+  if (e.target.closest('select,input,button')) return;
+  openDetail(key);
+}
+
+function openDetail(key){
+  const d = requests[key];
+  if (!d) return;
+  currentKey = key;
+  $('mName').textContent    = d.name + ' 님 신청 상세';
+  $('mPhone').textContent   = d.phone || '-';
+  $('mGender').textContent  = d.gender || '-';
+  $('mUnit').textContent    = d.unit || '-';
+  $('mStage').textContent   = d.stage || '-';
+  $('mCareer').textContent  = d.career || '-';
+  $('mWorship').textContent = d.worship || '-';
+  $('mWorship').className   = worshipRisk(d) >= 2 ? 'warn-txt' : '';
+  $('mTopics').textContent  = d.topics || '-';
+  $('mPref').textContent    = [d.prefGender, d.prefMethod].filter(Boolean).join(' · ') || '-';
+  $('mTimes').textContent   = d.times || '-';
+  $('mHelper').textContent  = d.helper || '없음';
+  $('mSecret').textContent  = d.confidential ? '부모님 · 주변에 알리지 않기를 원함' : '없음';
+  $('mSecret').className    = d.confidential ? 'warn-txt' : '';
+  $('mDate').textContent    = fmtDate(d.createdAt);
+  $('mHardship').textContent = d.hardship || '-';
+  $('mWant').textContent     = d.want || '-';
+  $('mExtra').textContent    = d.extra || '-';
+  $('mStatus').value     = d.status || '신청접수';
+  $('mCounselor').value  = d.counselor || '';
+  $('mScheduled').value  = d.scheduledDate || '';
+  $('mMemo').value       = d.memo || '';
+  $('overlay').classList.add('open');
+}
+
+function closeDetail(){
+  $('overlay').classList.remove('open');
+  currentKey = null;
+}
+
+function saveDetail(){
+  if (!currentKey || !requests[currentKey]) return;
+  const d = requests[currentKey];
+  d.status = $('mStatus').value;
+  d.counselor = $('mCounselor').value.trim();
+  d.scheduledDate = $('mScheduled').value.trim();
+  d.memo = $('mMemo').value.trim();
+  if (db) db.ref('counselRequests/'+currentKey).update({
+    status: d.status, counselor: d.counselor, scheduledDate: d.scheduledDate, memo: d.memo
+  });
+  closeDetail();
+  render();
+}
+
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDetail(); });
+document.getElementById('overlay').addEventListener('click', function(e){ if (e.target === this) closeDetail(); });
+
+['fTopic','fGender','fRisk','fStatus'].forEach(function(id){
+  document.getElementById(id).addEventListener('change', render);
+});
+document.getElementById('fSearch').addEventListener('input', render);
+
+function downloadCSV(){
+  const all = sortEntries(Object.entries(requests));
+  const head = ['순위','성명','성별','연락처','학생회소속','등록구분','내년진로','예배출석','상담주제',
+                '요즘힘든점','듣고싶은것','상담사성별','상담방식','가능시간','소통사명자','전하고싶은말',
+                '비공개요청','신청일','상태','담당상담사','첫상담일시','메모'];
+  const lines = [head.join(',')];
+  let n = 0;
+  all.forEach(function(pair){
+    const d=pair[1];
+    const rk = stage(d)===0 ? ++n : (d.status||'');
+    const row = [rk,d.name,d.gender,d.phone,d.unit,d.stage,d.career,d.worship,d.topics,
+                 d.hardship,d.want,d.prefGender,d.prefMethod,d.times,d.helper,d.extra,
+                 d.confidential?'O':'',fmtDate(d.createdAt),d.status,d.counselor,d.scheduledDate||'',d.memo]
+      .map(function(v){return '"' + String(v==null?'':v).replace(/"/g,'""') + '"';});
+    lines.push(row.join(','));
+  });
+  const blob = new Blob(['\uFEFF'+lines.join('\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '하늘상담소_신청_' + fmtDate(Date.now()) + '.csv';
+  a.click();
+}
+
+/* 잠금 — 허락된 구글 계정만 읽고 고친다(서버 규칙도 같이 잠김) */
+const ALLOWED = ['soanqn144000@gmail.com', 'pmj00191027@gmail.com', 'keb5808@gmail.com', 'engdn3624@gmail.com'];
+firebase.initializeApp(firebaseConfig);
+function gateLogin(){
+  const pr = new firebase.auth.GoogleAuthProvider();
+  pr.setCustomParameters({prompt:'select_account'});
+  firebase.auth().signInWithPopup(pr).catch(function(e){
+    document.getElementById('gateMsg').textContent = '로그인 실패: ' + (e.code||e.message);
+  });
+}
+let listening = false;
+firebase.auth().onAuthStateChanged(function(u){
+  const gate = document.getElementById('gate');
+  if (u && ALLOWED.indexOf((u.email||'').toLowerCase()) >= 0) {
+    gate.style.display = 'none';
+    if (!listening) {
+      listening = true;
+      db = firebase.database();
+      db.ref('counselRequests').on('value', function(snap){
+        requests = snap.val() || {};
+        render();
+      }, function(err){
+        document.getElementById('gate').style.display='flex';
+        document.getElementById('gateMsg').textContent='읽기 권한이 없습니다: ' + err.message;
+      });
+    }
+  } else {
+    gate.style.display = 'flex';
+    if (u) {
+      document.getElementById('gateMsg').innerHTML = u.email + ' 은(는)<br>허락된 계정이 아닙니다.';
+      document.getElementById('gateOut').style.display = 'inline-block';
+    }
+  }
+});
+</script>
+</body>
+</html>

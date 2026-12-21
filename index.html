@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>하늘상담소 신청 · 강동교회</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pretendard/1.3.9/static/pretendard.min.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --ink:#22303e; --deep:#31577a; --deep-dark:#254666; --paper:#f6f4ef;
+  --card:#ffffff; --line:#e3ddd2; --accent:#b98a3c; --muted:#7d8896; --danger:#b4483c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.6; padding-bottom:60px;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+header{
+  background:linear-gradient(160deg,#31577a 0%,#223f5a 100%);
+  color:#fff; padding:44px 0 36px; text-align:center; border-bottom:3px solid var(--accent);
+}
+header .eyebrow{font-size:12px;letter-spacing:.35em;color:#c9b98a;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+header h1{font-size:24px;font-weight:700;letter-spacing:-0.01em}
+header p{font-size:14px;color:#d8e2ec;margin-top:10px}
+.notice{
+  background:#fdfbf6;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:10px;padding:16px 18px;margin:24px 0;font-size:13.5px;color:#5a6472;
+}
+.notice strong{color:var(--ink)}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 22px;box-shadow:0 2px 12px rgba(40,60,80,.05)}
+.sect{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--accent);margin:4px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sect.mt{margin-top:30px}
+.field{margin-bottom:22px}
+label.top{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+label.top .req{color:var(--danger);margin-left:3px}
+label.top .opt{font-weight:400;color:var(--muted);margin-left:4px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+input[type=text],input[type=tel],textarea,select{
+  width:100%;border:1.5px solid var(--line);border-radius:9px;
+  padding:12px 14px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink);
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 3px rgba(49,87,122,.12)}
+textarea{resize:vertical;min-height:96px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:0;height:0}
+.chips label{
+  display:inline-block;border:1.5px solid var(--line);border-radius:999px;
+  padding:9px 15px;font-size:14px;cursor:pointer;background:#fff;color:#5a6472;transition:.12s;
+}
+.chips input:checked + label{background:#eef3f8;border-color:var(--deep);color:var(--deep);font-weight:700}
+.chips input:focus + label{box-shadow:0 0 0 3px rgba(49,87,122,.12)}
+.agree{display:flex;align-items:flex-start;gap:10px;background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13.5px;color:#5a6472}
+.agree input{margin-top:4px;width:17px;height:17px;flex:none;accent-color:var(--deep)}
+button.submit{
+  width:100%;background:var(--deep);color:#fff;border:none;border-radius:10px;
+  padding:15px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;margin-top:6px;
+}
+button.submit:hover{background:#274666}
+button.submit:disabled{background:#9db0c2;cursor:not-allowed}
+.done{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:44px 24px;text-align:center;margin-top:24px}
+.done .mark{width:56px;height:56px;border-radius:50%;background:#eef3f8;border:2px solid var(--deep);color:var(--deep);font-size:26px;line-height:52px;margin:0 auto 16px}
+.done h2{font-size:20px;margin-bottom:10px}
+.done p{font-size:14px;color:var(--muted)}
+.err{display:none;background:#fbeeec;border:1px solid #e6c3be;color:#9a3a2e;border-radius:9px;padding:12px 14px;font-size:13.5px;margin-bottom:18px}
+footer{text-align:center;font-size:12px;color:#9aa4b0;margin-top:28px}
+</style>
+</head>
+<body>
+
+<script>
+if (window.Telegram && Telegram.WebApp) {
+  try { Telegram.WebApp.ready(); Telegram.WebApp.expand(); } catch(e) {}
+}
+</script>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">GANGDONG CHURCH</div>
+    <h1>하늘상담소 신청</h1>
+    <p>고3 &rarr; 청년회 진급자 대상 · 내무부 주관</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="notice">
+    이번에 <strong>학생회에서 청년회로 올라가는 고3</strong> 중 <strong>상담을 희망하는 사람</strong>만 신청하는 창구입니다.
+    적어 주신 내용을 바탕으로 <strong>상담사를 매칭</strong>해 드립니다.
+    <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+      적어 주신 내용은 <strong>내무부와 담당 상담사만</strong> 확인하며, 다른 곳에 공개되지 않습니다.
+      솔직하게 적어 주실수록 꼭 맞는 상담사를 연결해 드릴 수 있습니다.
+    </div>
+  </div>
+
+  <form id="applyForm">
+    <div class="err" id="errBox"></div>
+
+    <div class="sect">기본 정보</div>
+
+    <div class="field">
+      <label class="top">성명 <span class="req">*</span></label>
+      <input type="text" id="name" placeholder="이름을 입력해 주세요" required>
+    </div>
+
+    <div class="field two">
+      <div>
+        <label class="top">성별 <span class="req">*</span></label>
+        <select id="gender" required>
+          <option value="">선택</option>
+          <option>남</option>
+          <option>여</option>
+        </select>
+      </div>
+      <div>
+        <label class="top">연락처 <span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="010-0000-0000" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="top">현재 학생회 소속 <span class="req">*</span></label>
+      <input type="text" id="unit" placeholder="예: 2부 3구역" required>
+      <div class="hint">지금 속해 있는 부·구역을 적어 주세요.</div>
+    </div>
+
+    <div class="field two">
+      <div>
+        <label class="top">등록 구분 <span class="req">*</span></label>
+        <select id="stage" required>
+          <option value="">선택</option>
+          <option>입교</option>
+          <option>교회등록</option>
+          <option>총회등록</option>
+          <option>모르겠음</option>
+        </select>
+      </div>
+      <div>
+        <label class="top">내년 진로 <span class="req">*</span></label>
+        <select id="career" required>
+          <option value="">선택</option>
+          <option>대학 진학 확정</option>
+          <option>입시 결과 대기</option>
+          <option>재수</option>
+          <option>취업 · 직장</option>
+          <option>아직 정하지 못함</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="top">요즘 예배 출석 <span class="req">*</span></label>
+      <select id="worship" required>
+        <option value="">선택</option>
+        <option>대면으로 빠짐없이 드리고 있음</option>
+        <option>대부분 드리지만 가끔 빠짐</option>
+        <option>대체 · 줌예배가 많음</option>
+        <option>최근 거의 드리지 못하고 있음</option>
+      </select>
+    </div>
+
+    <div class="sect mt">상담 내용</div>
+
+    <div class="field">
+      <label class="top">상담 받고 싶은 주제 <span class="req">*</span> <span class="opt">(여러 개 선택 가능)</span></label>
+      <div class="chips" id="topicBox">
+        <span><input type="checkbox" id="t1" value="신앙 · 말씀"><label for="t1">신앙 · 말씀</label></span>
+        <span><input type="checkbox" id="t2" value="진로 · 학업"><label for="t2">진로 · 학업</label></span>
+        <span><input type="checkbox" id="t3" value="가정 · 부모님"><label for="t3">가정 · 부모님</label></span>
+        <span><input type="checkbox" id="t4" value="교우 · 대인관계"><label for="t4">교우 · 대인관계</label></span>
+        <span><input type="checkbox" id="t5" value="이성 문제"><label for="t5">이성 문제</label></span>
+        <span><input type="checkbox" id="t6" value="마음 · 정서"><label for="t6">마음 · 정서</label></span>
+        <span><input type="checkbox" id="t7" value="청년회 적응"><label for="t7">청년회 적응</label></span>
+        <span><input type="checkbox" id="t8" value="사명 · 활동"><label for="t8">사명 · 활동</label></span>
+        <span><input type="checkbox" id="t9" value="기타"><label for="t9">기타</label></span>
+      </div>
+      <div class="hint">'마음 · 정서'는 불안 · 우울 · 무기력처럼 마음이 힘든 경우를 말합니다.</div>
+    </div>
+
+    <div class="field">
+      <label class="top">요즘 가장 힘든 점 <span class="req">*</span></label>
+      <textarea id="hardship" placeholder="편하게 적어 주세요. 길게 쓰지 않아도 괜찮습니다." required></textarea>
+    </div>
+
+    <div class="field">
+      <label class="top">상담에서 듣고 싶은 것 <span class="opt">(선택)</span></label>
+      <textarea id="want" style="min-height:72px" placeholder="예: 대학 가서도 신앙 지키는 법 / 부모님과 대화하는 법"></textarea>
+    </div>
+
+    <div class="sect mt">상담 희망 조건</div>
+
+    <div class="field two">
+      <div>
+        <label class="top">상담사 성별 <span class="req">*</span></label>
+        <select id="prefGender" required>
+          <option value="">선택</option>
+          <option>상관없음</option>
+          <option>남자 상담사</option>
+          <option>여자 상담사</option>
+        </select>
+      </div>
+      <div>
+        <label class="top">상담 방식 <span class="req">*</span></label>
+        <select id="prefMethod" required>
+          <option value="">선택</option>
+          <option>대면 (교회)</option>
+          <option>전화</option>
+          <option>영상 (줌)</option>
+          <option>상관없음</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="top">상담 가능한 시간 <span class="req">*</span> <span class="opt">(여러 개 선택 가능)</span></label>
+      <div class="chips" id="timeBox">
+        <span><input type="checkbox" id="w1" value="평일 오전"><label for="w1">평일 오전</label></span>
+        <span><input type="checkbox" id="w2" value="평일 오후"><label for="w2">평일 오후</label></span>
+        <span><input type="checkbox" id="w3" value="평일 저녁"><label for="w3">평일 저녁</label></span>
+        <span><input type="checkbox" id="w4" value="토요일"><label for="w4">토요일</label></span>
+        <span><input type="checkbox" id="w5" value="주일 예배 전후"><label for="w5">주일 예배 전후</label></span>
+        <span><input type="checkbox" id="w6" value="조율 가능"><label for="w6">언제든 조율 가능</label></span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="top">지금 소통 중인 사명자 <span class="opt">(선택)</span></label>
+      <input type="text" id="helper" placeholder="예: 구역장 홍길동 / 교사 이름">
+      <div class="hint">평소 연락을 주고받는 사명자가 있으면 적어 주세요. 상담사를 겹치지 않게 배정하는 데 참고합니다.</div>
+    </div>
+
+    <div class="field">
+      <label class="top">그 밖에 전하고 싶은 말 <span class="opt">(선택)</span></label>
+      <textarea id="extra" style="min-height:72px" placeholder="미리 알아 두었으면 하는 것이 있으면 적어 주세요."></textarea>
+    </div>
+
+    <div class="field">
+      <div class="agree" style="margin-bottom:10px">
+        <input type="checkbox" id="confidential">
+        <label for="confidential">부모님 · 주변에 알리지 않고 상담받기를 원합니다.</label>
+      </div>
+      <div class="agree">
+        <input type="checkbox" id="agree" required>
+        <label for="agree">적어 준 내용을 <strong>상담사 매칭과 상담 준비</strong>에만 쓰는 것에 동의합니다. <span class="req" style="color:var(--danger)">*</span></label>
+      </div>
+    </div>
+
+    <button type="submit" class="submit" id="btnSubmit">하늘상담소 신청하기</button>
+  </form>
+
+  <div class="done" id="doneBox">
+    <div class="mark">V</div>
+    <h2>신청이 접수되었습니다</h2>
+    <p>내무부에서 내용을 확인한 뒤<br>맞는 상담사를 연결해 연락드리겠습니다.</p>
+  </div>
+
+  <footer>강동교회 내무부 · 하늘상담소</footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDMMLv3t0evr-q9dD0-4bnzbeg2jlivTNQ",
+  authDomain: "gangdong-simbang.firebaseapp.com",
+  databaseURL: "https://gangdong-simbang-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "gangdong-simbang",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const $ = id => document.getElementById(id);
+
+function checked(boxId){
+  return Array.prototype.slice.call(document.querySelectorAll('#' + boxId + ' input:checked'))
+    .map(function(el){ return el.value; });
+}
+
+function fail(msg, el){
+  const errBox = $('errBox');
+  errBox.textContent = msg;
+  errBox.style.display = 'block';
+  (el || errBox).scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+$('applyForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('errBox').style.display = 'none';
+
+  const topics = checked('topicBox');
+  const times  = checked('timeBox');
+
+  if (!$('gender').value)      return fail('성별을 선택해 주세요.', $('gender'));
+  if (!$('stage').value)       return fail('등록 구분을 선택해 주세요.', $('stage'));
+  if (!$('career').value)      return fail('내년 진로를 선택해 주세요.', $('career'));
+  if (!$('worship').value)     return fail('요즘 예배 출석 상태를 선택해 주세요.', $('worship'));
+  if (!topics.length)          return fail('상담 받고 싶은 주제를 하나 이상 골라 주세요.', $('topicBox'));
+  if (!$('prefGender').value)  return fail('희망하는 상담사 성별을 선택해 주세요.', $('prefGender'));
+  if (!$('prefMethod').value)  return fail('상담 방식을 선택해 주세요.', $('prefMethod'));
+  if (!times.length)           return fail('상담 가능한 시간을 하나 이상 골라 주세요.', $('timeBox'));
+  if (!$('agree').checked)     return fail('내용 활용 동의에 체크해 주세요.', $('agree'));
+
+  const data = {
+    name: $('name').value.trim(),
+    gender: $('gender').value,
+    phone: $('phone').value.trim(),
+    unit: $('unit').value.trim(),
+    stage: $('stage').value,
+    career: $('career').value,
+    worship: $('worship').value,
+    topics: topics.join(', '),
+    hardship: $('hardship').value.trim(),
+    want: $('want').value.trim(),
+    prefGender: $('prefGender').value,
+    prefMethod: $('prefMethod').value,
+    times: times.join(', '),
+    helper: $('helper').value.trim(),
+    extra: $('extra').value.trim(),
+    confidential: $('confidential').checked,
+    counselor: '',
+    status: '신청접수',
+    memo: '',
+    createdAt: Date.now()
+  };
+
+  const btn = $('btnSubmit');
+  btn.disabled = true;
+  btn.textContent = '접수 중...';
+
+  try {
+    await db.ref('counselRequests').push(data);
+    $('applyForm').style.display = 'none';
+    $('doneBox').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+    if (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData !== undefined) {
+      try { Telegram.WebApp.HapticFeedback.notificationOccurred('success'); } catch(e) {}
+      setTimeout(function(){ try { Telegram.WebApp.close(); } catch(e) {} }, 2500);
+    }
+  } catch (err) {
+    fail('접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+    btn.disabled = false;
+    btn.textContent = '하늘상담소 신청하기';
+  }
+});
+</script>
+</body>
+</html>
