@@ -22,10 +22,9 @@ Firebase Console → `gangdong-simbang` → Realtime Database → 규칙 에
 
 ```json
 "counselRequests": {
-  ".read": "auth != null && (auth.token.email === 'soanqn144000@gmail.com' || auth.token.email === 'pmj00191027@gmail.com' || auth.token.email === 'keb5808@gmail.com' || auth.token.email === 'engdn3624@gmail.com')",
-  ".write": "!data.exists() || (auth != null && (auth.token.email === 'soanqn144000@gmail.com' || auth.token.email === 'pmj00191027@gmail.com' || auth.token.email === 'keb5808@gmail.com' || auth.token.email === 'engdn3624@gmail.com'))",
+  ".read": "auth != null && auth.token.email.matches(/^(soanqn144000|pmj00191027|keb5808|engdn3624)@gmail[.]com$/)",
   "$id": {
-    ".write": "!data.exists() || (auth != null && (auth.token.email === 'soanqn144000@gmail.com' || auth.token.email === 'pmj00191027@gmail.com' || auth.token.email === 'keb5808@gmail.com' || auth.token.email === 'engdn3624@gmail.com'))"
+    ".write": "!data.exists() || (auth != null && auth.token.email.matches(/^(soanqn144000|pmj00191027|keb5808|engdn3624)@gmail[.]com$/))"
   }
 }
 ```
